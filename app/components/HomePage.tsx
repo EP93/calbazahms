@@ -6,30 +6,8 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { Wrench, ArrowRight, Hammer, Droplet, Leaf, Clock, ThumbsUp, Shield, Euro } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
-
-// Animation variants
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: { 
-      duration: 0.6,
-      ease: "easeOut"
-    }
-  }
-};
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2
-    }
-  }
-};
+import { motion } from 'framer-motion';
+import { fadeInUp, fadeInUpImmediate, containerVariants, inViewViewport } from '@/lib/animation-utils';
 
 const services = [
   {
@@ -83,7 +61,7 @@ const benefits = [
 
 export default function HomePage() {
   return (
-    <AnimatePresence>
+    <>
       {/* Hero Section */}
       <section className="relative py-16 md:py-24 px-4 overflow-hidden">
         <div className="container mx-auto">
@@ -91,7 +69,7 @@ export default function HomePage() {
             <motion.div
               initial="hidden"
               animate="visible"
-              variants={fadeInUp}
+              variants={fadeInUpImmediate}
               className="max-w-2xl"
             >
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-6">
@@ -126,7 +104,7 @@ export default function HomePage() {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
               className="relative rounded-xl overflow-hidden shadow-2xl"
             >
               <Image
@@ -149,7 +127,7 @@ export default function HomePage() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="text-center mb-16"
           >
@@ -165,7 +143,7 @@ export default function HomePage() {
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
           >
             {services.map((service, index) => {
@@ -182,7 +160,7 @@ export default function HomePage() {
                     {/* Placeholder for service image */}
                     <div className="w-full h-full bg-gray-200 group-hover:scale-105 transition-transform duration-700 relative overflow-hidden">
                       {/* This would be the actual image when available */}
-                      <Image src={service.image} alt={service.title} layout="fill" objectFit="cover" />
+                      <Image src={service.image} alt={service.title} fill className="object-cover" />
                     </div>
                   </div>
                   
@@ -202,7 +180,7 @@ export default function HomePage() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="mt-12 text-center"
           >
@@ -242,7 +220,7 @@ export default function HomePage() {
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
+              viewport={inViewViewport}
               className="relative z-10"
             >
               <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
@@ -256,7 +234,7 @@ export default function HomePage() {
                 variants={containerVariants}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true }}
+                viewport={inViewViewport}
                 className="grid grid-cols-2 gap-4 mb-8"
               >
                 {['Freiburg', 'Emmendingen', 'Breisach', 'Bad Krozingen', 'Staufen', 'Kirchzarten', 'Dreisamtal', 'Kaiserstuhl'].map((area, index) => (
@@ -275,7 +253,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.6 }}
-                viewport={{ once: true }}
+                viewport={inViewViewport}
               >
                 <Button
                   asChild
@@ -294,7 +272,7 @@ export default function HomePage() {
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7 }}
-              viewport={{ once: true }}
+              viewport={inViewViewport}
               className="relative h-[27rem] rounded-xl overflow-hidden shadow-2xl"
             >
               {/* Map Image */}
@@ -344,7 +322,7 @@ export default function HomePage() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="text-center mb-16"
           >
@@ -360,7 +338,7 @@ export default function HomePage() {
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
           >
             {benefits.map((benefit, index) => {
@@ -389,7 +367,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.6 }}
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             className="mt-16 text-center"
           >
             <Button
@@ -411,7 +389,7 @@ export default function HomePage() {
           <motion.div 
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="text-center max-w-3xl mx-auto"
           >
@@ -433,6 +411,6 @@ export default function HomePage() {
           </motion.div>
         </div>
       </section>
-    </AnimatePresence>
+    </>
   );
 } 

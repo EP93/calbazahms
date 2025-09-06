@@ -15,7 +15,8 @@ import {
   Home,
   Phone
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { fadeInUpImmediate, inViewViewport } from '@/lib/animation-utils';
 
 // Animation variants
 const fadeInUp = {
@@ -25,7 +26,7 @@ const fadeInUp = {
     y: 0,
     transition: { 
       duration: 0.6,
-      ease: "easeOut"
+      ease: "easeOut" as const
     }
   }
 };
@@ -92,14 +93,14 @@ const localBenefits = [
 
 export default function EinsatzgebietContent() {
   return (
-    <AnimatePresence>
+    <>
       {/* Hero Section */}
       <section className="relative py-16 md:py-24 px-4 bg-gradient-to-br from-blue-50 to-white">
         <div className="container mx-auto">
           <motion.div
             initial="hidden"
             animate="visible"
-            variants={fadeInUp}
+            variants={fadeInUpImmediate}
             className="max-w-3xl mx-auto text-center"
           >
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-6">
@@ -129,7 +130,7 @@ export default function EinsatzgebietContent() {
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
+              viewport={inViewViewport}
             >
               <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
                 Freiburg und Umgebung
@@ -150,8 +151,8 @@ export default function EinsatzgebietContent() {
                 </h3>
                 <p className="text-gray-700">
                   <strong>Calbaza Hausmeisterservice</strong><br />
-                  Mengenerstr. 8<br />
-                  79112 Freiburg im Breisgau
+                  Spitalgasse 5<br />
+                  79206 Breisach am Rhein
                 </p>
                 <div className="mt-4 flex items-center text-blue-700">
                   <Phone className="h-4 w-4 mr-2" />
@@ -164,7 +165,7 @@ export default function EinsatzgebietContent() {
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7 }}
-              viewport={{ once: true }}
+              viewport={inViewViewport}
               className="relative h-[28rem] rounded-xl overflow-hidden shadow-2xl bg-blue-100"
             >
               {/* Map background with gradient overlay */}
@@ -219,7 +220,7 @@ export default function EinsatzgebietContent() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="text-center mb-16"
           >
@@ -235,7 +236,7 @@ export default function EinsatzgebietContent() {
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             className="space-y-12"
           >
             {primaryAreas.map((area, index) => (
@@ -279,7 +280,7 @@ export default function EinsatzgebietContent() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="max-w-3xl mx-auto"
           >
@@ -296,7 +297,7 @@ export default function EinsatzgebietContent() {
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true }}
+              viewport={inViewViewport}
               className="bg-white rounded-xl shadow-md p-8 border border-gray-100"
             >
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -306,7 +307,7 @@ export default function EinsatzgebietContent() {
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.05, duration: 0.5 }}
-                    viewport={{ once: true }}
+                    viewport={inViewViewport}
                     className="flex items-start"
                   >
                     <div className="text-blue-700 mr-2 flex-shrink-0">
@@ -321,7 +322,7 @@ export default function EinsatzgebietContent() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5, duration: 0.5 }}
-                viewport={{ once: true }}
+                viewport={inViewViewport}
                 className="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-100"
               >
                 <div className="flex items-start">
@@ -347,7 +348,7 @@ export default function EinsatzgebietContent() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="text-center mb-16"
           >
@@ -363,7 +364,7 @@ export default function EinsatzgebietContent() {
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
           >
             {localBenefits.map((benefit, index) => {
@@ -396,7 +397,7 @@ export default function EinsatzgebietContent() {
           <motion.div 
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="text-center max-w-3xl mx-auto"
           >
@@ -422,6 +423,6 @@ export default function EinsatzgebietContent() {
           </motion.div>
         </div>
       </section>
-    </AnimatePresence>
+    </>
   );
 } 

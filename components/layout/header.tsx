@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, PhoneCall } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -63,11 +64,24 @@ export default function Header() {
     >
       <div className="container mx-auto flex items-center justify-between px-4 md:px-6 lg:px-8 h-full">
         <motion.div style={{ scale: logoScale }}>
-          <Link href="/" className="flex items-center gap-2">
-            {/* Logo or company name */}
-            <div className="font-bold text-blue-700 text-xl flex items-center">
-              <span className="hidden sm:inline">Calbaza</span>
-              <span className="ml-1 text-gray-700 font-medium">Hausmeisterservice</span>
+          <Link href="/" className="flex items-center gap-3">
+            <div className="relative h-10 sm:h-12 w-auto">
+              <Image
+                src="/logo.png"
+                alt="Calbaza Hausmeisterservice Logo"
+                width={180}
+                height={48}
+                className="hidden sm:block h-12 w-auto object-contain"
+                priority
+              />
+              <Image
+                src="/logo_mobile.png"
+                alt="Calbaza Hausmeisterservice Logo"
+                width={40}
+                height={40}
+                className="block sm:hidden h-10 w-auto object-contain"
+                priority
+              />
             </div>
           </Link>
         </motion.div>
@@ -94,7 +108,7 @@ export default function Header() {
                 {isActive && (
                   <motion.div 
                     className="absolute bottom-0 left-0 w-full h-0.5 bg-blue-700"
-                    layoutId="navIndicator"
+                    layoutId="desktopNavIndicator"
                     transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                   />
                 )}
@@ -116,7 +130,13 @@ export default function Header() {
               
               <div className="flex flex-col h-full">
                 <div className="flex justify-between items-center p-4 border-b border-gray-100">
-                  <div className="font-bold text-blue-700 text-lg">Calbaza Hausmeisterservice</div>
+                  <Image
+                    src="/logo_mobile.png"
+                    alt="Calbaza Hausmeisterservice Logo"
+                    width={40}
+                    height={40}
+                    className="h-10 w-auto object-contain"
+                  />
                   <SheetClose asChild>
                     <Button variant="ghost" size="sm" className="text-gray-700 hover:bg-gray-100">
                       <X className="h-5 w-5" />

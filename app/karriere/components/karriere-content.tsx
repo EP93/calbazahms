@@ -20,7 +20,8 @@ import {
   Building,
   Scroll
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { fadeInUpImmediate, inViewViewport } from '@/lib/animation-utils';
 
 // Animation variants
 const fadeInUp = {
@@ -30,7 +31,7 @@ const fadeInUp = {
     y: 0,
     transition: { 
       duration: 0.6,
-      ease: "easeOut"
+      ease: "easeOut" as const
     }
   }
 };
@@ -156,14 +157,14 @@ const applicationSteps = [
 
 export default function KarriereContent() {
   return (
-    <AnimatePresence>
+    <>
       {/* Hero Section */}
       <section className="relative py-16 md:py-24 px-4 bg-gradient-to-br from-blue-50 to-white">
         <div className="container mx-auto">
           <motion.div
             initial="hidden"
             animate="visible"
-            variants={fadeInUp}
+            variants={fadeInUpImmediate}
             className="max-w-3xl mx-auto text-center"
           >
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-6">
@@ -191,7 +192,7 @@ export default function KarriereContent() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="text-center mb-16"
           >
@@ -207,7 +208,7 @@ export default function KarriereContent() {
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             className="space-y-12"
           >
             {jobPositions.map((job, index) => {
@@ -310,7 +311,7 @@ export default function KarriereContent() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="text-center mb-16"
           >
@@ -326,7 +327,7 @@ export default function KarriereContent() {
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto"
           >
             {applicationSteps.map((item, index) => (
@@ -430,7 +431,7 @@ export default function KarriereContent() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="text-center mb-16"
           >
@@ -446,7 +447,7 @@ export default function KarriereContent() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             className="max-w-3xl mx-auto bg-white rounded-xl shadow-md p-8 md:p-12 border border-gray-100"
           >
             <div className="text-center mb-8">
@@ -503,7 +504,7 @@ export default function KarriereContent() {
           <motion.div 
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="text-center max-w-3xl mx-auto"
           >
@@ -529,6 +530,6 @@ export default function KarriereContent() {
           </motion.div>
         </div>
       </section>
-    </AnimatePresence>
+    </>
   );
 }

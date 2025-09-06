@@ -26,8 +26,9 @@ import {
   CheckCircle2,
   AlertCircle
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { sendContactEmail } from '../actions';
+import { fadeInUpImmediate, inViewViewport } from '@/lib/animation-utils';
 
 // Animation variants
 const fadeInUp = {
@@ -37,7 +38,7 @@ const fadeInUp = {
     y: 0,
     transition: { 
       duration: 0.6,
-      ease: "easeOut"
+      ease: "easeOut" as const
     }
   }
 };
@@ -66,7 +67,7 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Adresse",
-    info: "Mengenerstr. 8, 79112 Freiburg"
+    info: "Spitalgasse 5, 79206 Breisach am Rhein"
   },
   {
     icon: Phone,
@@ -115,14 +116,14 @@ export default function ContactPageClient() {
   }
 
   return (
-    <AnimatePresence>
+    <>
       {/* Hero Section */}
       <section className="relative py-16 md:py-24 px-4 bg-gradient-to-br from-blue-50 to-white">
         <div className="container mx-auto">
           <motion.div
             initial="hidden"
             animate="visible"
-            variants={fadeInUp}
+            variants={fadeInUpImmediate}
             className="max-w-3xl mx-auto text-center"
           >
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-6">
@@ -153,7 +154,7 @@ export default function ContactPageClient() {
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
+              viewport={inViewViewport}
             >
               <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-8">
                 Kontaktinformationen
@@ -168,7 +169,7 @@ export default function ContactPageClient() {
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.1, duration: 0.6 }}
-                      viewport={{ once: true }}
+                      viewport={inViewViewport}
                       className="flex items-start"
                     >
                       <div className="bg-blue-100 text-blue-700 p-3 rounded-lg flex-shrink-0 mr-4">
@@ -201,7 +202,7 @@ export default function ContactPageClient() {
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
+              viewport={inViewViewport}
               className="bg-white rounded-xl shadow-lg p-8 border border-gray-100"
             >
               <h2 className="text-2xl font-bold text-gray-800 mb-6">
@@ -376,7 +377,7 @@ export default function ContactPageClient() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="max-w-3xl mx-auto text-center mb-12"
           >
@@ -392,7 +393,7 @@ export default function ContactPageClient() {
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto"
           >
             {/* Office Hours Card */}
@@ -465,6 +466,6 @@ export default function ContactPageClient() {
           </motion.div>
         </div>
       </section>
-    </AnimatePresence>
+    </>
   );
 } 

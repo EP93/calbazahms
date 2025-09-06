@@ -11,14 +11,13 @@ import {
   Clock, 
   Heart, 
   Shield, 
-  Award, 
   Briefcase,
   CheckCircle2,
   ArrowRight,
-  Wrench,
-  Star
+  Wrench
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { fadeInUpImmediate, inViewViewport } from '@/lib/animation-utils';
 
 // Animation variants
 const fadeInUp = {
@@ -28,20 +27,11 @@ const fadeInUp = {
     y: 0,
     transition: { 
       duration: 0.6,
-      ease: "easeOut"
+      ease: "easeOut" as const
     }
   }
 };
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15
-    }
-  }
-};
 
 // Company values
 const values = [
@@ -87,26 +77,17 @@ const experienceHighlights = [
   }
 ];
 
-// Certifications & qualifications
-const qualifications = [
-  'Geprüfter Hausmeister nach IHK-Standard',
-  'Zertifizierter Fachmann für Arbeitssicherheit',
-  'Ausbildung im Bereich Sanitärtechnik',
-  'Qualifikation für Heizungs- und Lüftungssysteme',
-  'Fortbildung in moderner Gebäudetechnik',
-  'Sachkundenachweis für Grünflächenpflege'
-];
 
 export default function UeberUnsContent() {
   return (
-    <AnimatePresence>
+    <>
       {/* Hero Section */}
       <section className="relative py-16 md:py-24 px-4 bg-gradient-to-br from-blue-50 to-white">
         <div className="container mx-auto">
           <motion.div
             initial="hidden"
             animate="visible"
-            variants={fadeInUp}
+            variants={fadeInUpImmediate}
             className="max-w-3xl mx-auto text-center"
           >
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-6">
@@ -136,7 +117,7 @@ export default function UeberUnsContent() {
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
+              viewport={inViewViewport}
             >
               <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
                 Unsere Geschichte
@@ -175,7 +156,7 @@ export default function UeberUnsContent() {
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7 }}
-              viewport={{ once: true }}
+              viewport={inViewViewport}
               className="relative h-[28rem] rounded-xl overflow-hidden shadow-2xl"
             >
               <Image
@@ -194,75 +175,6 @@ export default function UeberUnsContent() {
         </div>
       </section>
 
-      {/* Our Team Section */}
-      <section className="py-16 md:py-24 px-4 bg-gray-50">
-        <div className="container mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-              Unser Team
-            </h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Die Menschen hinter Calbaza Hausmeisterservice – erfahren und engagiert für Ihren Erfolg
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto"
-          >
-            {[
-              {
-                name: 'Alexander Müller',
-                position: 'Geschäftsführer',
-                description: 'Experte für Haustechnik mit über 15 Jahren Erfahrung in der Immobilienbranche.',
-                imagePath: '/images/home/immo-wegmann-7cNw5DZAVkc-unsplash.jpg'
-              },
-              {
-                name: 'Thomas Weber',
-                position: 'Technischer Leiter',
-                description: 'Spezialist für komplexe technische Anlagen und Notfallmanagement.',
-                imagePath: '/images/home/maciej-karon-T719hFjv3mc-unsplash.jpg'
-              },
-              {
-                name: 'Julia Schmidt',
-                position: 'Kundenbetreuung',
-                description: 'Ihre erste Ansprechpartnerin für alle Anfragen und Terminvereinbarungen.',
-                imagePath: '/images/home/towfiqu-barbhuiya--9gPKrsbGmc-unsplash.jpg'
-              }
-            ].map((person, index) => (
-              <motion.div
-                key={index}
-                variants={fadeInUp}
-                className="bg-white rounded-xl shadow-md overflow-hidden group"
-              >
-                <div className="relative h-64">
-                  <Image
-                    src={person.imagePath}
-                    alt={person.name}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-700 transition-colors">{person.name}</h3>
-                  <p className="text-blue-600 font-medium mb-3">{person.position}</p>
-                  <p className="text-gray-600">{person.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
 
       {/* Values & Philosophy Section */}
       <section className="py-16 md:py-24 px-4">
@@ -272,7 +184,7 @@ export default function UeberUnsContent() {
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7 }}
-              viewport={{ once: true }}
+              viewport={inViewViewport}
               className="bg-blue-700 rounded-xl overflow-hidden shadow-2xl p-8 text-white relative order-2 lg:order-1"
             >
               {/* Decorative pattern */}
@@ -314,7 +226,7 @@ export default function UeberUnsContent() {
             <motion.div
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true }}
+              viewport={inViewViewport}
               variants={fadeInUp}
               className="order-1 lg:order-2"
             >
@@ -349,63 +261,6 @@ export default function UeberUnsContent() {
         </div>
       </section>
 
-      {/* Qualifications Section */}
-      <section className="py-16 md:py-24 px-4 bg-gray-50">
-        <div className="container mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="max-w-3xl mx-auto"
-          >
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                Qualifikationen & Zertifizierungen
-              </h2>
-              <p className="text-lg text-gray-600">
-                Wir investieren kontinuierlich in die Weiterbildung unseres Teams, um Ihnen stets den besten Service zu bieten
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-md p-8 border border-gray-100">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {qualifications.map((qualification, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1, duration: 0.5 }}
-                    viewport={{ once: true }}
-                    className="flex items-start"
-                  >
-                    <div className="bg-blue-100 text-blue-700 p-1 rounded-full flex-shrink-0 mr-3">
-                      <Award className="h-5 w-5" />
-                    </div>
-                    <p className="text-gray-700">{qualification}</p>
-                  </motion.div>
-                ))}
-              </div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5, duration: 0.5 }}
-                viewport={{ once: true }}
-                className="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-100"
-              >
-                <div className="flex items-start">
-                  <Star className="h-5 w-5 text-blue-700 mr-2 mt-1 flex-shrink-0" />
-                  <p className="text-gray-700">
-                    Alle unsere Mitarbeiter nehmen regelmäßig an Schulungen und Weiterbildungen teil, 
-                    um mit den neuesten Technologien und Methoden vertraut zu bleiben.
-                  </p>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
 
       {/* Why Choose Us Section */}
       <section className="py-16 md:py-24 px-4">
@@ -413,7 +268,7 @@ export default function UeberUnsContent() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="text-center mb-16"
           >
@@ -465,7 +320,7 @@ export default function UeberUnsContent() {
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1, duration: 0.5 }}
-                  viewport={{ once: true }}
+                  viewport={inViewViewport}
                   whileHover={{ y: -10, transition: { duration: 0.3 } }}
                   className="bg-white rounded-xl shadow-md p-6 border border-gray-100 hover:border-blue-200 transition-all duration-300"
                 >
@@ -487,7 +342,7 @@ export default function UeberUnsContent() {
           <motion.div 
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             variants={fadeInUp}
             className="text-center max-w-3xl mx-auto"
           >
@@ -513,6 +368,6 @@ export default function UeberUnsContent() {
           </motion.div>
         </div>
       </section>
-    </AnimatePresence>
+    </>
   );
 } 

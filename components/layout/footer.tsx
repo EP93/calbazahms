@@ -4,11 +4,11 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { MapPin, Phone, Mail, Facebook, Instagram } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { inViewViewport } from '@/lib/animation-utils';
 
 const footerLinks = [
   { href: '/impressum', label: 'Impressum' },
   { href: '/datenschutz', label: 'Datenschutz' },
-  { href: '/karriere', label: 'Karriere' },
   { href: '/kontakt', label: 'Kontakt' }
 ];
 
@@ -46,7 +46,7 @@ export default function Footer() {
             variants={fadeInUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
           >
             <Link href="/" className="font-bold text-blue-700 text-xl flex items-center mb-4">
               <span>Calbaza</span>
@@ -64,14 +64,14 @@ export default function Footer() {
             variants={fadeInUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
             className="md:ml-8"
           >
             <h3 className="font-medium mb-4 text-gray-800">Kontaktieren Sie uns</h3>
             <address className="not-italic text-gray-600 text-sm space-y-2">
               <div className="flex items-start">
                 <MapPin className="h-5 w-5 mr-2 mt-0.5 text-blue-700 flex-shrink-0" />
-                <span>Mengenerstr. 8<br />79112 Freiburg</span>
+                <span>Spitalgasse 5<br />79206 Breisach am Rhein</span>
               </div>
               <div className="flex items-center">
                 <Phone className="h-5 w-5 mr-2 text-blue-700 flex-shrink-0" />
@@ -89,7 +89,7 @@ export default function Footer() {
             variants={fadeInUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={inViewViewport}
           >
             <h3 className="font-medium mb-4 text-gray-800">Wichtige Seiten</h3>
             <ul className="space-y-2 text-sm">

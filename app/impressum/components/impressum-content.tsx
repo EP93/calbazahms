@@ -1,8 +1,9 @@
 "use client";
 
 import React from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, FileText, Building, Shield } from 'lucide-react';
+import { fadeInUpImmediate, inViewViewport } from '@/lib/animation-utils';
 
 // Animation variants
 const fadeInUp = {
@@ -12,7 +13,7 @@ const fadeInUp = {
     y: 0,
     transition: { 
       duration: 0.6,
-      ease: "easeOut"
+      ease: "easeOut" as const
     }
   }
 };
@@ -29,14 +30,14 @@ const containerVariants = {
 
 export default function ImpressumContent() {
   return (
-    <AnimatePresence>
+    <>
       {/* Hero Section */}
       <section className="relative py-16 md:py-24 px-4 bg-gradient-to-br from-blue-50 to-white">
         <div className="container mx-auto">
           <motion.div
             initial="hidden"
             animate="visible"
-            variants={fadeInUp}
+            variants={fadeInUpImmediate}
             className="max-w-3xl mx-auto text-center"
           >
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-6">
@@ -78,14 +79,14 @@ export default function ImpressumContent() {
                 Calbaza Hausmeisterservice
               </p>
               <p className="text-gray-700">
-                Inhaber: Alexander Müller
+                Inhaber: Leon Calbaza
               </p>
               <address className="not-italic text-gray-700 mt-4">
                 <div className="flex items-start mb-3">
                   <MapPin className="h-5 w-5 mr-2 mt-0.5 text-blue-700 flex-shrink-0" />
                   <div>
-                    Mengenerstr. 8<br />
-                    79112 Freiburg<br />
+                    Spitalgasse 5<br />
+                    79206 Breisach am Rhein<br />
                     Deutschland
                   </div>
                 </div>
@@ -125,9 +126,9 @@ export default function ImpressumContent() {
               <motion.div variants={fadeInUp}>
                 <h2 className="text-xl font-bold text-gray-800 mb-3">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
                 <p className="text-gray-700 mb-4">
-                  Alexander Müller<br />
-                  Mengenerstr. 8<br />
-                  79112 Freiburg
+                  Leon Calbaza<br />
+                  Spitalgasse 5<br />
+                  79206 Breisach am Rhein
                 </p>
               </motion.div>
 
@@ -175,6 +176,6 @@ export default function ImpressumContent() {
           </motion.div>
         </div>
       </section>
-    </AnimatePresence>
+    </>
   );
 }
