@@ -18,8 +18,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { 
-  MapPin, 
-  Phone, 
+  Phone,
   Mail, 
   Clock, 
   Send,
@@ -64,11 +63,6 @@ const formSchema = z.object({
 
 // Contact information
 const contactInfo = [
-  {
-    icon: MapPin,
-    title: "Adresse",
-    info: "Spitalgasse 5, 79206 Breisach am Rhein"
-  },
   {
     icon: Phone,
     title: "Telefon",

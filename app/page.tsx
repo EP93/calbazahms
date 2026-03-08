@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     description: 'Ihr zuverlässiger Hausmeisterservice für Privathaushalte, Hausverwaltungen und Gewerbeimmobilien in Freiburg und Umgebung.',
     images: [
       {
-        url: '/images/home/index-gardener.jpg',
+        url: '/images/home/calbaza-van.jpg',
         width: 1200,
         height: 630,
         alt: 'Calbaza Hausmeisterservice Freiburg',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Calbaza Hausmeisterservice | Professioneller Hausmeisterservice im Raum Freiburg',
     description: 'Ihr zuverlässiger Hausmeisterservice für Privathaushalte, Hausverwaltungen und Gewerbeimmobilien in Freiburg und Umgebung.',
-    images: ['/images/home/index-gardener.jpg'],
+    images: ['/images/home/calbaza-van.jpg'],
     creator: '@calbazahms',
   },
   viewport: {

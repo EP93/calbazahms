@@ -1,19 +1,17 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { X, Info } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 
 export default function CookieNotice() {
   const [isVisible, setIsVisible] = useState(false);
-  
+
   useEffect(() => {
-    // Check if user has already acknowledged the notice
     const acknowledged = localStorage.getItem('cookie-notice-acknowledged');
-    
-    // If not, show the notice
     if (!acknowledged) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reading localStorage on mount
       setIsVisible(true);
     }
   }, []);

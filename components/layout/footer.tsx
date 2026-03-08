@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
-import { MapPin, Phone, Mail, Facebook, Instagram } from 'lucide-react';
+import { Phone, Mail, Facebook, Instagram } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { inViewViewport } from '@/lib/animation-utils';
 
@@ -69,10 +69,6 @@ export default function Footer() {
           >
             <h3 className="font-medium mb-4 text-gray-800">Kontaktieren Sie uns</h3>
             <address className="not-italic text-gray-600 text-sm space-y-2">
-              <div className="flex items-start">
-                <MapPin className="h-5 w-5 mr-2 mt-0.5 text-blue-700 flex-shrink-0" />
-                <span>Spitalgasse 5<br />79206 Breisach am Rhein</span>
-              </div>
               <div className="flex items-center">
                 <Phone className="h-5 w-5 mr-2 text-blue-700 flex-shrink-0" />
                 <span>+49 176 62738229</span>
@@ -134,7 +130,7 @@ export default function Footer() {
             <span className="text-xs text-gray-400 flex items-center">
               <span className="inline-block w-6 h-px bg-gray-300 mr-2"></span>
               <Link 
-                href="https://malinovskiy.com" 
+                href="https://www.mskiy.dev" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="text-gray-500 hover:text-blue-600 transition-colors flex items-center"

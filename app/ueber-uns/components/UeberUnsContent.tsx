@@ -160,7 +160,7 @@ export default function UeberUnsContent() {
               className="relative h-[28rem] rounded-xl overflow-hidden shadow-2xl"
             >
               <Image
-                src="/images/home/index-gardener.jpg"
+                src="/images/home/calbaza-van.jpg"
                 alt="Calbaza Hausmeisterservice Team"
                 fill
                 className="object-cover"

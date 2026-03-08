@@ -14,7 +14,7 @@ const services = [
     icon: Hammer,
     title: 'Hausmeisterdienste',
     description: 'Regelmäßige Instandhaltung und Kleinreparaturen für Ihr Gebäude',
-    image: '/images/home/index-gardener.jpg'
+    image: '/images/home/calbaza-van.jpg'
   },
   {
     icon: Wrench,
@@ -108,9 +108,9 @@ export default function HomePage() {
               className="relative rounded-xl overflow-hidden shadow-2xl"
             >
               <Image
-                src="/images/home/index-gardener.jpg"
-                width={600}
-                height={400}
+                src="/images/home/calbaza-van.jpg"
+                width={1200}
+                height={870}
                 alt="Calbaza Hausmeisterservice"
                 className="w-full h-auto object-cover rounded-xl"
                 priority

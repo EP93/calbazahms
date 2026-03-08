@@ -50,7 +50,7 @@ const mainServices = [
     icon: Hammer,
     title: 'Hausmeisterdienste',
     description: 'Unser Kerngeschäft: Zuverlässige und professionelle Hausmeisterdienste für Wohn- und Gewerbeimmobilien. Wir übernehmen regelmäßige Kontrollen, beheben kleinere Defekte und sorgen für einen reibungslosen Betrieb Ihrer Immobilie.',
-    image: '/images/home/index-gardener.jpg',
+    image: '/images/home/calbaza-van.jpg',
     details: [
       'Regelmäßige Objektbegehungen und Sichtkontrollen',
       'Funktionsprüfungen von technischen Anlagen',

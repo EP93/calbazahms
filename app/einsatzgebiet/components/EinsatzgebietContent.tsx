@@ -151,8 +151,7 @@ export default function EinsatzgebietContent() {
                 </h3>
                 <p className="text-gray-700">
                   <strong>Calbaza Hausmeisterservice</strong><br />
-                  Spitalgasse 5<br />
-                  79206 Breisach am Rhein
+                  Breisach am Rhein
                 </p>
                 <div className="mt-4 flex items-center text-blue-700">
                   <Phone className="h-4 w-4 mr-2" />

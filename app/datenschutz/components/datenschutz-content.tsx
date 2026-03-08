@@ -80,7 +80,7 @@ export default function DatenschutzContent() {
                   Calbaza Hausmeisterservice
                 </p>
                 <p className="text-gray-700">
-                  Inhaber: Alexander Müller
+                  Inhaber: Leon Calbaza
                 </p>
                 <address className="not-italic text-gray-700 mt-4">
                   <div className="flex items-start mb-3">
