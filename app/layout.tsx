@@ -1,5 +1,6 @@
 import React from "react";
 import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import { cn } from "@/lib/utils";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
@@ -8,10 +9,17 @@ import CookieNotice from "@/components/cookie-notice";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Calbaza Hausmeisterservice",
   description:
     "Ihr zuverlässiger Partner für professionelle Hausmeisterdienstleistungen in Ihrer Region",
+  metadataBase: new URL("https://calbaza-hms.de"),
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
 };
 
 export default function RootLayout({

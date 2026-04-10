@@ -1,5 +1,21 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Environment
+
+Create a local env file before running the app:
+
+```bash
+cp .env.example .env.local
+```
+
+Required variables:
+
+```bash
+resend=your_resend_api_key
+```
+
+The contact form sends submissions through Resend to `leon.calbaza@calbaza-hms.de`, sends a confirmation email back to the form sender, and uses `info@calbaza-hms.de` as the sender. Make sure `calbaza-hms.de` is verified in Resend for delivery to work.
+
 ## Getting Started
 
 First, run the development server:

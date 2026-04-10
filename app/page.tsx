@@ -41,11 +41,6 @@ export const metadata: Metadata = {
     images: ['/images/home/calbaza-van.jpg'],
     creator: '@calbazahms',
   },
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
-  },
   alternates: {
     canonical: 'https://calbaza-hms.de',
   },
@@ -57,7 +52,6 @@ export const metadata: Metadata = {
     url: true,
   },
   category: 'Dienstleistungen',
-  metadataBase: new URL('https://calbaza-hms.de'),
 };
 
 export default function Page() {

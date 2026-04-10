@@ -97,7 +97,7 @@ export default function DatenschutzContent() {
                   </div>
                   <div className="flex items-center">
                     <Mail className="h-5 w-5 mr-2 text-blue-700 flex-shrink-0" />
-                    <span>info@calbazahms.de</span>
+                    <span>leon.calbaza@calbaza-hms.de</span>
                   </div>
                 </address>
               </div>
